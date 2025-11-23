@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Flex 發送工具</title>
+
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <style>
+    body { padding: 20px; font-family: sans-serif; }
+    textarea { width: 100%; height: 300px; font-size: 15px; }
+    button { width: 100%; padding: 15px; font-size: 18px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <h2>Flex Message 代送工具</h2>
+  <textarea id="msg" placeholder="請貼上 Flex JSON"></textarea>
+  <button id="send">送出訊息</button>
+
+  <script>
+    // ⚠️ 改成你的 LIFF ID
+    const LIFF_ID = "2008551560-BkzOEJxo";
+
+    async function main() {
+      await liff.init({ liffId: LIFF_ID });
+
+      if (!liff.isLoggedIn()) {
+        return liff.login();
+      }
+
+      $("#send").click(() => {
+        try {
+          const json = JSON.parse($("#msg").val());
+          const messages = Array.isArray(json) ? json : [json];
+
+          liff.sendMessages(messages)
+            .then(() => alert("訊息已送出！"))
+            .catch(err => alert("錯誤：" + err));
+        } catch (e) {
+          alert("JSON 格式錯誤：" + e);
+        }
+      });
+    }
+
+    main();
+  </script>
+
+</body>
+</html>
